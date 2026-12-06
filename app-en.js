@@ -116,11 +116,6 @@ const vData = {
     title: 'Pado Project Brand Film',
     desc: 'A brand mood film tied to the Wadiz funding page. Through women of diverse body types wearing swimwear with confidence, it delivers an Inclusive \u00b7 Confident \u00b7 Comfort message. (Brand message design \u00b7 Film direction \u00b7 Funding-content tie-in)',
     embed: 'https://www.youtube.com/embed/zLakX2Ij8bo?autoplay=1', wide: false
-  },
-  timerider: {
-    title: 'Time Rider — A Trip Through Memories',
-    desc: 'A 1-minute emotional AI short built around Gyeongju World\'s Time Rider ride — a man revisits childhood memories with his dad and reaches out to the family beside him today. Entry for the 2026 Gyeongju World Time Rider AI short-form contest. (Concept · prompting · shot composition · editing)',
-    embed: 'https://www.youtube.com/embed/N0_SnfqHhPE?autoplay=1', wide: false
   }
 };
 const lb = document.getElementById('lightbox');

@@ -28,7 +28,7 @@ document.documentElement.classList.add('js');
 
 /* ---------- marquee ---------- */
 (function(){
-  const kw = ['BRAND PLANNING','AI CREATIVE','SHORT-FORM','D2C LAUNCH','WADIZ 411%','89만 VIEWS','PROMPT DIRECTION','COST −71%','IPM 6.0','CONTENT STRATEGY','GLOBAL COMM.'];
+  const kw = ['PAID · OWNED · INFLUENCER','5.3만 SIGN-UPS','561만 VIEWS','KR · TW · JP','A/B TESTING','BRAND LAUNCH','WADIZ 411%','AI CREATIVE','LESSON LEARNED','COST −71%'];
   const row = document.getElementById('marquee');
   if(row){
     const make = () => kw.map(k=>`<span class="t">${k}</span>`).join('');
@@ -183,7 +183,8 @@ document.querySelectorAll('.bfill[data-w]').forEach(function(b){
   const boxes = Array.from(document.querySelectorAll('.vlocal, .uv'));
   if(!boxes.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hint = (box, on) => { const h = box.querySelector('.vhint'); if(h) h.textContent = on ? '소리 끄기' : '소리 켜기'; };
+  const en = document.documentElement.lang === 'en';
+  const hint = (box, on) => { const h = box.querySelector('.vhint'); if(h) h.textContent = on ? (en ? 'Sound off' : '소리 끄기') : (en ? 'Sound on' : '소리 켜기'); };
   boxes.forEach(box=>{
     const v = box.querySelector('video'); if(!v) return;
     box.addEventListener('mouseenter', ()=>{ if(reduce || box.classList.contains('is-sound')) return; v.muted = true; v.play().catch(()=>{}); });
@@ -197,5 +198,21 @@ document.querySelectorAll('.bfill[data-w]').forEach(function(b){
       if(on){ v.currentTime = 0; v.play().catch(()=>{}); } else { v.pause(); }
     });
     v.addEventListener('ended', ()=>{ box.classList.remove('is-sound'); v.muted = true; hint(box,false); reset(); });
+  });
+})();
+
+
+/* ---------- 영상 파일이 아직 없으면 "영상 준비 중" 자리표시 ---------- */
+(function(){
+  document.querySelectorAll('.vframe video').forEach(function(v){
+    const box = v.closest('.vframe');
+    const mark = function(){ box.classList.add('vpending'); };
+    const poster = v.getAttribute('poster');
+    if(poster){
+      const im = new Image();
+      im.onerror = mark;
+      im.src = poster;
+    }
+    v.addEventListener('error', mark);
   });
 })();
